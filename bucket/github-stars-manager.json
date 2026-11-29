@@ -1,5 +1,5 @@
 {
-    "version": "0.9.1",
+    "version": "0.9.2",
     "description": "AI-powered manager for GitHub starred repositories with semantic search, auto-categorization and release tracking",
     "homepage": "https://github.com/AmintaCCCP/GithubStarsManager",
     "license": "MIT",
@@ -7,8 +7,8 @@
     "depends": "7zip",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.1/GitHub.Stars.Manager.Setup.0.9.1.exe",
-            "hash": "b2a5dbe3a75f807185e0257214ef8113ad415b2816e7e581a6fb25b9595d82e7"
+            "url": "https://github.com/AmintaCCCP/GithubStarsManager/releases/download/v0.9.2/GitHub.Stars.Manager.Setup.0.9.2.exe",
+            "hash": "46b7e7d56a3923b06160ca15be74d99a1b52b7b9bef79caf8feb2449bdcf435d"
         }
     },
     "pre_install": [
