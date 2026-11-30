@@ -1,5 +1,5 @@
 {
-    "version": "0.5.1",
+    "version": "0.5.2",
     "description": "Third-party QQ Music client with a native interface, player and desktop lyrics",
     "homepage": "https://github.com/Amamiya23/mygo-qyin",
     "license": "AGPL-3.0-only",
@@ -10,12 +10,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Amamiya23/mygo-qyin/releases/download/v0.5.1/lilt-0.5.1-windows-amd64.tar.gz",
-            "hash": "3a210df6ab7700c98652966246c5bd06fc62b43f9525c322ba19c61c12442c96"
+            "url": "https://github.com/Amamiya23/mygo-qyin/releases/download/v0.5.2/lilt-0.5.2-windows-amd64.tar.gz",
+            "hash": "2c8429a5a66764cdb397a828bb76fd56fefcdacd0c9d80c3dfe9d672be9bbdd3"
         },
         "arm64": {
-            "url": "https://github.com/Amamiya23/mygo-qyin/releases/download/v0.5.1/lilt-0.5.1-windows-arm64.tar.gz",
-            "hash": "072b6c18426503dfb1e018542af4169b15ea346a1c0968ab963af22fa761ceef"
+            "url": "https://github.com/Amamiya23/mygo-qyin/releases/download/v0.5.2/lilt-0.5.2-windows-arm64.tar.gz",
+            "hash": "da17247b9e7e6b2f0a7ca33bd644a41ceb433e8cb419a5894b7d22fcfa8aca2e"
         }
     },
     "post_install": [
