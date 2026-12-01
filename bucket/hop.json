@@ -1,5 +1,5 @@
 {
-    "version": "0.6.3",
+    "version": "0.6.4",
     "description": "Native proxy client for mihomo (Clash.Meta) with TUN, rules and subscriptions",
     "homepage": "https://github.com/marukolibro/Hop",
     "license": "GPL-3.0-only",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/marukolibro/Hop/releases/download/v0.6.3/hop-0.6.3-windows-amd64.tar.gz",
-            "hash": "69188b034bac8bc1d00eaf4ef642d0f7f18f172fee4fbac76fd707b23b9d1c78"
+            "url": "https://github.com/marukolibro/Hop/releases/download/v0.6.4/hop-0.6.4-windows-amd64.tar.gz",
+            "hash": "74d8937e368d7fe4d4a68790606b52f202189827cfb04b94f5199f853c2d56ca"
         }
     },
     "shortcuts": [
