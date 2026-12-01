@@ -1,5 +1,5 @@
 {
-    "version": "0.8.2",
+    "version": "0.8.5",
     "description": "Terminal-based coding agent that reads code, edits files and runs commands in your repository",
     "homepage": "https://github.com/empero-org/abacus",
     "license": {
@@ -9,8 +9,8 @@
     "notes": "Run 'abacus setup' once to connect a model provider. Use 'scoop update abacus-cli' instead of 'abacus update' so Scoop keeps managing the installation.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/empero-org/abacus/releases/download/v0.8.2/abacus-x86_64-pc-windows-msvc.exe#/abacus.exe",
-            "hash": "bb5b063b5b81921d6e2a62f24d2deeb1a1b2552ad252afd768a49b1e1601557d"
+            "url": "https://github.com/empero-org/abacus/releases/download/v0.8.5/abacus-x86_64-pc-windows-msvc.exe#/abacus.exe",
+            "hash": "e8fa28cc6e7bdf9a045332d947d9aff20cafd28ba76f597aa981d0f6d4549d79"
         }
     },
     "bin": "abacus.exe",
