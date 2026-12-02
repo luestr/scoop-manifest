@@ -1,5 +1,5 @@
 {
-    "version": "0.6.5",
+    "version": "0.7.2",
     "description": "Native spatial desktop client for Jcode, a coding agent driven by Claude or ChatGPT subscriptions",
     "homepage": "https://github.com/1jehuang/jcode-desktop",
     "license": "MIT",
@@ -12,14 +12,14 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/1jehuang/jcode-desktop/releases/download/desktop-v0.6.5/Jcode-0.6.5-windows-x86_64.zip",
-            "hash": "f903b4287a1995856de777d7c321baf34f277012565b5ea0c1fb2d487212c956",
-            "extract_dir": "Jcode-0.6.5-windows-x86_64"
+            "url": "https://github.com/1jehuang/jcode-desktop/releases/download/desktop-v0.7.2/Jcode-0.7.2-windows-x86_64.zip",
+            "hash": "cc0f1d4be71e3e68ce39c6a85ae630ff398131d750aa09d6b9fd8a69538728f3",
+            "extract_dir": "Jcode-0.7.2-windows-x86_64"
         },
         "arm64": {
-            "url": "https://github.com/1jehuang/jcode-desktop/releases/download/desktop-v0.6.5/Jcode-0.6.5-windows-aarch64.zip",
-            "hash": "562e75f6fe605814f788039802ec7da50665e3f5c1967786d990df679c814209",
-            "extract_dir": "Jcode-0.6.5-windows-aarch64"
+            "url": "https://github.com/1jehuang/jcode-desktop/releases/download/desktop-v0.7.2/Jcode-0.7.2-windows-aarch64.zip",
+            "hash": "095c36a36fc015259df8df04d2db66c0b86c607348299c9d4464e6e531091225",
+            "extract_dir": "Jcode-0.7.2-windows-aarch64"
         }
     },
     "post_install": [
