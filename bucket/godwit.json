@@ -1,5 +1,5 @@
 {
-    "version": "1.42.2",
+    "version": "1.43.0",
     "description": "Open-source IMAP/SMTP email client with an AI assistant",
     "homepage": "https://godwit.email/",
     "license": "Apache-2.0",
@@ -11,12 +11,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://dl.godwit.email/godwit-setup-1.42.2-amd64.exe",
-            "hash": "6fc556e06f93d79b02a931fb074343f241780b089c2a810a34759cfccf886eb7"
+            "url": "https://dl.godwit.email/godwit-setup-1.43.0-amd64.exe",
+            "hash": "4126b3f0f4cb758411352b528e2b4d6dec25513c23a87f2ac3ab6532dd7af15d"
         },
         "arm64": {
-            "url": "https://dl.godwit.email/godwit-setup-1.42.2-arm64.exe",
-            "hash": "61f3954edfda87a61e51ea61f107330a23217739cc510c02de6de42ee0dc5717"
+            "url": "https://dl.godwit.email/godwit-setup-1.43.0-arm64.exe",
+            "hash": "bcb80a7f6e7d77cbef3086c5198f2df7cf05e33d71f5b658bfcc64489c0fccb6"
         }
     },
     "installer": {
