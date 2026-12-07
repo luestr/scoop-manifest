@@ -1,5 +1,5 @@
 {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "description": "An agent client for local execution, memory and desktop workflows",
     "homepage": "https://www.finchwork.app",
     "license": "Proprietary",
@@ -10,8 +10,8 @@
     "depends": "7zip",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.8.2/Finch-1.8.2-setup-x64.exe",
-            "hash": "f7ef35c38237eb80fb6fff4f7875b445076797b4109bf519ef9b553ce6af117f"
+            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.8.3/Finch-1.8.3-setup-x64.exe",
+            "hash": "dbf4c5a8fb2b19662143b63ed91ffb377d4cfc2f504fd9b1ad33d6552c7e3ead"
         }
     },
     "pre_install": [
