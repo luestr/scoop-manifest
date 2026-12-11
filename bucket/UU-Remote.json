@@ -1,5 +1,5 @@
 {
-    "version": "4.50.102.7110",
+    "version": "4.51.0.7252",
     "description": "NetEase UU Remote: remote desktop and remote game streaming from any device",
     "homepage": "https://uu.163.com/",
     "license": "Proprietary",
@@ -14,7 +14,7 @@
     "architecture": {
         "64bit": {
             "url": "https://api.nrd.nie.163.com/api/v1/release/dl/1?channel=gwqd#/UURemote_Setup.exe",
-            "hash": "61eddc14c5ce703213514077157595b1d13e4004c4e50bc415514273b1a6798e"
+            "hash": "02654f71e2cfcec25c846fdd3078bd01c4bb1774d7ad4a0d474aff01d71e43e3"
         }
     },
     "pre_install": [
