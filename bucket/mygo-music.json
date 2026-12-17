@@ -1,0 +1,76 @@
+{
+    "version": "0.1.27",
+    "description": "Native music player for local files and streaming services, extended with plugins",
+    "homepage": "https://github.com/egoist/mygo-music",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "The vendor's NSIS installer is run silently into the Scoop directory: 'MyGo Music.exe' and its icon land in the app directory.",
+        "Settings, the library index and plugin state live in '%APPDATA%\\MyGo Music'. 'updater.json' is seeded with 'automaticChecks: false' on install, so the app never checks for updates in the background; update with 'scoop update mygo-music'.",
+        "No startup entry is registered by the manifest, by the archive or on first run. 'scoop uninstall' also removes any run entry that points into the Scoop directory."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/egoist/mygo-music/releases/download/v0.1.27/mygo-music-setup-0.1.27-amd64.exe",
+            "hash": "245e98395b0d6e25441a33533c7a32fdb9875f0a037c1e19dcd5c7cf1b307526"
+        },
+        "arm64": {
+            "url": "https://github.com/egoist/mygo-music/releases/download/v0.1.27/mygo-music-setup-0.1.27-arm64.exe",
+            "hash": "fdb13245de62dbaff093b748f7f055121134d0659cab57b75ff953ff1cae4737"
+        }
+    },
+    "installer": {
+        "script": [
+            "$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith(\"$dir\\\", [System.StringComparison]::OrdinalIgnoreCase) }",
+            "foreach ($p in $running) { try { [void]$p.CloseMainWindow() } catch {} }",
+            "$running | Stop-Process -Force -ErrorAction SilentlyContinue",
+            "$setup = Join-Path $dir $fname",
+            "$process = Start-Process -FilePath $setup -ArgumentList \"/S /D=$dir\" -Wait -PassThru",
+            "if ($process.ExitCode -ne 0) { throw \"MyGo Music setup failed with exit code $($process.ExitCode).\" }",
+            "if (!(Test-Path -LiteralPath (Join-Path $dir 'MyGo Music.exe'))) { throw 'MyGo Music was not installed.' }",
+            "Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "post_install": [
+        "$configDir = Join-Path $env:APPDATA 'MyGo Music'",
+        "$updater = Join-Path $configDir 'updater.json'",
+        "if (!(Test-Path -LiteralPath $updater)) {",
+        "    New-Item -ItemType Directory -Path $configDir -Force | Out-Null",
+        "    [System.IO.File]::WriteAllText($updater, '{\"automaticChecks\": false}', (New-Object System.Text.UTF8Encoding($false)))",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "MyGo Music.exe",
+            "MyGo Music"
+        ]
+    ],
+    "post_uninstall": [
+        "$runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "$key = Get-Item -LiteralPath $runKey -ErrorAction SilentlyContinue",
+        "if ($key) {",
+        "    foreach ($name in $key.Property) {",
+        "        $value = Get-ItemPropertyValue -LiteralPath $runKey -Name $name -ErrorAction SilentlyContinue",
+        "        if ($value -like \"*\\apps\\$app\\*\") { Remove-ItemProperty -LiteralPath $runKey -Name $name -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/egoist/mygo-music/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/egoist/mygo-music/releases/download/v$version/mygo-music-setup-$version-amd64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/egoist/mygo-music/releases/download/v$version/mygo-music-setup-$version-arm64.exe"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/egoist/mygo-music/releases/download/v$version/SHA256SUMS",
+            "find": "$basename"
+        }
+    }
+}

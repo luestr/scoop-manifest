@@ -1,0 +1,59 @@
+{
+    "version": "1.8.3",
+    "description": "An agent client for local execution, memory and desktop workflows",
+    "homepage": "https://www.finchwork.app",
+    "license": "Proprietary",
+    "notes": [
+        "The vendor's NSIS installer is unpacked during install instead of being run, so the payload is laid out once and the app starts directly from the Scoop directory. Finch never registers a run-at-login entry, so nothing is added to Windows startup.",
+        "The built-in updater is neutralised: 'resources\\app-update.yml' is rewritten to a dead feed during install, so the periodic background check cannot download or install anything. Update Finch with 'scoop update finch'."
+    ],
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.8.3/Finch-1.8.3-setup-x64.exe",
+            "hash": "dbf4c5a8fb2b19662143b63ed91ffb377d4cfc2f504fd9b1ad33d6552c7e3ead"
+        },
+        "32bit": {
+            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.8.3/Finch-1.8.3-setup-ia32.exe",
+            "hash": "5e0389e9a607a83bbb743bf3e4d9ab9a59c9cdc648303e64407f51e4db55bff6"
+        }
+    },
+    "pre_install": [
+        "$wrapper = Get-Item \"$dir\\$fname\"",
+        "$stage = Join-Path $env:TEMP ('finch-' + $PID)",
+        "if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "New-Item -ItemType Directory -Path $stage | Out-Null",
+        "$innerName = if ($architecture -eq '32bit') { 'app-32.7z' } else { 'app-64.7z' }",
+        "$entry = '$PLUGINSDIR/' + $innerName",
+        "& 7z e $wrapper.FullName \"-o$stage\" -y $entry | Out-Null",
+        "if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the NSIS installer (7z exit code $LASTEXITCODE).\" }",
+        "$inner = Join-Path $stage $innerName",
+        "if (!(Test-Path $inner)) { throw \"Inner app archive ($innerName) not found inside the NSIS installer\" }",
+        "& 7z x $inner \"-o$dir\" -y | Out-Null",
+        "if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the inner app archive (7z exit code $LASTEXITCODE).\" }",
+        "Remove-Item -Recurse -Force $stage",
+        "Remove-Item -Force $wrapper.FullName",
+        "Set-Content -Path (Join-Path $dir 'resources\\app-update.yml') -Value @('provider: generic', 'url: http://127.0.0.1:9/releases', 'updaterCacheDirName: finch-desktop-updater') -Encoding ascii"
+    ],
+    "shortcuts": [
+        [
+            "Finch.exe",
+            "Finch"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/finchtoys/finch-releases/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/finchtoys/finch-releases/releases/download/v$version/Finch-$version-setup-x64.exe"
+            },
+            "32bit": {
+                "url": "https://github.com/finchtoys/finch-releases/releases/download/v$version/Finch-$version-setup-ia32.exe"
+            }
+        }
+    }
+}

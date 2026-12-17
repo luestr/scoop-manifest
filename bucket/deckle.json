@@ -1,0 +1,79 @@
+{
+    "version": "0.2.0",
+    "description": "Fast native Markdown editor and notes workspace",
+    "homepage": "https://github.com/sorrycc/Deckle",
+    "license": "MIT",
+    "notes": [
+        "The vendor's NSIS installer is unpacked during install instead of being run: 'Deckle.exe', the bundled LXGW WenKai fonts and the icon land in the Scoop directory.",
+        "Settings, workspaces and tabs live in '%APPDATA%\\Deckle'. 'updater.json' is seeded with 'automaticChecks: false' on install, so the app never checks for updates in the background; update with 'scoop update deckle'.",
+        "No startup entry is registered by the manifest, by the archive or on first run. 'scoop uninstall' also removes any run entry that points into the Scoop directory."
+    ],
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/sorrycc/Deckle/releases/download/v0.2.0/Deckle.Setup.0.2.0.amd64.exe",
+            "hash": "bec278050d69e8570fbdc50b34bf50a34347033b25bad297eff327b5277501e3"
+        },
+        "arm64": {
+            "url": "https://github.com/sorrycc/Deckle/releases/download/v0.2.0/Deckle.Setup.0.2.0.arm64.exe",
+            "hash": "0dec419cc3c283af09eb45eb19b998a2a8e20b5a2739aa0abaa9cb62e1b6c358"
+        }
+    },
+    "pre_install": [
+        "$wrapper = Get-Item \"$dir\\$fname\"",
+        "$stage = Join-Path $env:TEMP ('deckle-' + $PID)",
+        "try {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "    New-Item -ItemType Directory -Path $stage | Out-Null",
+        "    & 7z x $wrapper.FullName \"-o$stage\" -y | Out-Null",
+        "    if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the NSIS installer (7z exit code $LASTEXITCODE).\" }",
+        "    foreach ($item in 'Deckle.exe', 'Fonts', 'icon.png') {",
+        "        $source = Join-Path $stage $item",
+        "        if (!(Test-Path -LiteralPath $source)) { throw \"The NSIS installer does not contain $item.\" }",
+        "        Move-Item -LiteralPath $source -Destination $dir -Force",
+        "    }",
+        "} finally {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "}",
+        "Remove-Item -Force $wrapper.FullName"
+    ],
+    "post_install": [
+        "$configDir = Join-Path $env:APPDATA 'Deckle'",
+        "$updater = Join-Path $configDir 'updater.json'",
+        "if (!(Test-Path -LiteralPath $updater)) {",
+        "    New-Item -ItemType Directory -Path $configDir -Force | Out-Null",
+        "    [System.IO.File]::WriteAllText($updater, '{\"automaticChecks\": false}', (New-Object System.Text.UTF8Encoding($false)))",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "Deckle.exe",
+            "Deckle"
+        ]
+    ],
+    "post_uninstall": [
+        "$runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "$key = Get-Item -LiteralPath $runKey -ErrorAction SilentlyContinue",
+        "if ($key) {",
+        "    foreach ($name in $key.Property) {",
+        "        $value = Get-ItemPropertyValue -LiteralPath $runKey -Name $name -ErrorAction SilentlyContinue",
+        "        if ($value -like \"*\\apps\\$app\\*\") { Remove-ItemProperty -LiteralPath $runKey -Name $name -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/sorrycc/Deckle/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sorrycc/Deckle/releases/download/v$version/Deckle.Setup.$version.amd64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/sorrycc/Deckle/releases/download/v$version/Deckle.Setup.$version.arm64.exe"
+            }
+        }
+    }
+}

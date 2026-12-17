@@ -1,0 +1,63 @@
+{
+    "version": "0.31.2",
+    "description": "System-wide ad-blocker and privacy guard for Windows, macOS and Linux",
+    "homepage": "https://irbis.sh/zen/",
+    "license": "MIT",
+    "notes": [
+        "The vendor's NSIS installer is unpacked during install instead of being run: only 'Zen.exe' is kept, so the app starts directly from the Scoop directory. Update Zen with 'scoop update zen-desktop'.",
+        "Zen does not register itself for autostart on first run. The 'Autostart' switch in Settings calls autostart.Manager.Enable(), which only then writes HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run value 'Zen' = '<path to Zen.exe> --start --hidden'. Nothing is pre-written by this manifest, so the checkbox starts out off.",
+        "All state (Config\\config.json, certificates, cached filter lists, Logs) lives in %LOCALAPPDATA%\\Zen, outside the Scoop directory, so it survives updates; nothing is written next to Zen.exe and there is nothing to persist.",
+        "Zen sets the system proxy while running and installs a local root CA the first time you start the proxy; both are user-controlled from the app.",
+        "The interface is rendered by Wails and needs the Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and up-to-date Windows 10)."
+    ],
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.2/Zen-amd64-installer.exe",
+            "hash": "6d1b1ad8b50a16f192b91fd257caad3ece1c4c660f7cbbe2c2c1b9c0782d27c3"
+        },
+        "arm64": {
+            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.2/Zen-arm64-installer.exe",
+            "hash": "2659b05be5f00c96834cf93e5eac9e9210222cb915bc2792d19efabadc454fa8"
+        }
+    },
+    "pre_install": [
+        "$wrapper = Get-Item \"$dir\\$fname\"",
+        "$stage = Join-Path $env:TEMP ('zen-' + $PID)",
+        "try {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "    New-Item -ItemType Directory -Path $stage | Out-Null",
+        "    & 7z x $wrapper.FullName \"-o$stage\" -y | Out-Null",
+        "    if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the NSIS installer (7z exit code $LASTEXITCODE).\" }",
+        "    foreach ($item in 'Zen.exe') {",
+        "        $source = Join-Path $stage $item",
+        "        if (!(Test-Path -LiteralPath $source)) { throw \"The NSIS installer does not contain $item.\" }",
+        "        Move-Item -LiteralPath $source -Destination $dir -Force",
+        "    }",
+        "} finally {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "}",
+        "Remove-Item -Force $wrapper.FullName"
+    ],
+    "shortcuts": [
+        [
+            "Zen.exe",
+            "Zen Desktop"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/irbis-sh/zen-desktop/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v$version/Zen-amd64-installer.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v$version/Zen-arm64-installer.exe"
+            }
+        }
+    }
+}

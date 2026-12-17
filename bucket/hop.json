@@ -1,0 +1,58 @@
+{
+    "version": "0.6.12",
+    "description": "Native proxy client for mihomo (Clash.Meta) with TUN, rules and subscriptions",
+    "homepage": "https://github.com/marukolibro/Hop",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "The vendor's per-user installer is run silently into the Scoop directory: 'Hop.exe', the bundled mihomo core and helper under 'bin', and the rule databases under 'geodata' land in the app directory.",
+        "Settings, subscriptions, logs and the core's cache live in '%APPDATA%\\hop'. 'Launch at login' is off by default and only writes a run entry when it is switched on; 'scoop uninstall' removes any run entry that points into the Scoop directory.",
+        "TUN needs Hop's privileged helper: it is installed on demand as the 'HopHelper' service under '%ProgramFiles%\\Hop\\helper' with administrator rights. Remove it from Hop's settings before uninstalling Hop, since Scoop cannot stop a service.",
+        "Hop checks GitHub for a newer release and can install a signed update over its own files. Prefer 'scoop update hop', which keeps the installed version in step with this manifest."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/marukolibro/Hop/releases/download/v0.6.12/hop-setup-0.6.12-amd64.exe",
+            "hash": "a81ef14c788739504c00ca519877914f58e4b49470a422d0aaba98b992ecc3c4"
+        }
+    },
+    "installer": {
+        "script": [
+            "$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith(\"$dir\\\", [System.StringComparison]::OrdinalIgnoreCase) }",
+            "foreach ($p in $running) { try { [void]$p.CloseMainWindow() } catch {} }",
+            "$running | Stop-Process -Force -ErrorAction SilentlyContinue",
+            "$setup = Join-Path $dir $fname",
+            "$process = Start-Process -FilePath $setup -ArgumentList \"/S /D=$dir\" -Wait -PassThru",
+            "if ($process.ExitCode -ne 0) { throw \"Hop setup failed with exit code $($process.ExitCode).\" }",
+            "if (!(Test-Path -LiteralPath (Join-Path $dir 'Hop.exe'))) { throw 'Hop was not installed.' }",
+            "Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "Hop.exe",
+            "Hop"
+        ]
+    ],
+    "post_uninstall": [
+        "$runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "$key = Get-Item -LiteralPath $runKey -ErrorAction SilentlyContinue",
+        "if ($key) {",
+        "    foreach ($name in $key.Property) {",
+        "        $value = Get-ItemPropertyValue -LiteralPath $runKey -Name $name -ErrorAction SilentlyContinue",
+        "        if ($value -like \"*\\apps\\$app\\*\") { Remove-ItemProperty -LiteralPath $runKey -Name $name -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/marukolibro/Hop/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/marukolibro/Hop/releases/download/v$version/hop-setup-$version-amd64.exe"
+            }
+        }
+    }
+}

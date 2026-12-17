@@ -1,0 +1,43 @@
+{
+    "version": "2.0.21",
+    "description": "Grok Build terminal coding agent that runs as the 'grok' command and supports the Agent Client Protocol (ACP)",
+    "homepage": "https://x.ai/cli",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://x.ai/legal/terms-of-service"
+    },
+    "notes": [
+        "The unified Grok Build CLI is a single 'agent-host-<version>-windows-<arch>.exe' binary; this manifest renames it to 'grok.exe', so run 'grok' from any shell.",
+        "Grok keeps config, credentials, sessions and logs in '%USERPROFILE%\\.grok' (override with the GROK_HOME environment variable), outside the Scoop directory, so they survive updates.",
+        "On first launch Grok opens the browser to sign in; on SSH use 'grok login --device-auth' and in CI set 'XAI_API_KEY'.",
+        "The built-in updater is left enabled: 'grok' checks for CLI updates on launch ('[cli] auto_update' is on when unset) and 'grok update' installs them. Set 'GROK_DISABLE_AUTOUPDATER' to suppress the check for one process."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://x.ai/cli/unified/agent-host-2.0.21-windows-x86_64.exe#/grok.exe",
+            "hash": "b0af1411cfe55c6dd3883da299ceb407910fac175f9d49239a82b3f11c0ce2bf"
+        },
+        "arm64": {
+            "url": "https://x.ai/cli/unified/agent-host-2.0.21-windows-aarch64.exe#/grok.exe",
+            "hash": "65317714cae94883708c89637e7961ca0b32ed1656367db8a6fc0573d22116a7"
+        }
+    },
+    "bin": "grok.exe",
+    "checkver": {
+        "url": "https://x.ai/cli/unified/latest-windows",
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://x.ai/cli/unified/agent-host-$version-windows-x86_64.exe#/grok.exe"
+            },
+            "arm64": {
+                "url": "https://x.ai/cli/unified/agent-host-$version-windows-aarch64.exe#/grok.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/$basename.sha256"
+        }
+    }
+}

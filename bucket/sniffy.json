@@ -1,0 +1,59 @@
+{
+    "version": "1.0.2",
+    "description": "Traffic capture and debugging proxy for HTTP(S), WebSocket, gRPC and SSE with breakpoints, mock rules and JS plugins",
+    "homepage": "https://gosniffy.com",
+    "license": "Apache-2.0",
+    "notes": [
+        "The vendor's NSIS installer is unpacked during install instead of being run: the payload is laid out once in the Scoop directory and Scoop owns every file. Nothing is registered on the system, so there is no desktop shortcut, no uninstall entry and no vendor Start menu item; the only shortcut is the Scoop one, under 'Start Menu\\Programs\\Scoop Apps\\Sniffy'.",
+        "'sniffy-mcp.exe', the MCP server the app starts on its own, sits next to 'Sniffy.exe'. It is not shimmed onto the PATH.",
+        "Requires the Microsoft Edge WebView2 Runtime to render the interface (preinstalled on Windows 11 and up-to-date Windows 10).",
+        "Capturing traffic through a TUN adapter needs administrator rights; HTTP/HTTPS proxying without it works by pointing a client at the built-in proxy."
+    ],
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mintfog/sniffy/releases/download/v1.0.2/sniffy-desktop-windows-amd64-installer.exe",
+            "hash": "4d1bd8049b98c8c8581c7171c1ea15c57015b361a5f7ce0eb655d977c1eb2da1"
+        }
+    },
+    "pre_install": [
+        "$wrapper = Get-Item \"$dir\\$fname\"",
+        "$stage = Join-Path $env:TEMP ('sniffy-' + $PID)",
+        "try {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "    New-Item -ItemType Directory -Path $stage | Out-Null",
+        "    & 7z x $wrapper.FullName \"-o$stage\" -y | Out-Null",
+        "    if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the NSIS installer (7z exit code $LASTEXITCODE).\" }",
+        "    foreach ($item in 'Sniffy.exe', 'wintun.dll', 'Sniffy.ico', 'sniffy-mcp.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.txt') {",
+        "        $source = Join-Path $stage $item",
+        "        if (!(Test-Path -LiteralPath $source)) { throw \"The NSIS installer does not contain $item.\" }",
+        "        Move-Item -LiteralPath $source -Destination $dir -Force",
+        "    }",
+        "} finally {",
+        "    if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "}",
+        "Remove-Item -Force $wrapper.FullName"
+    ],
+    "shortcuts": [
+        [
+            "Sniffy.exe",
+            "Sniffy"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/mintfog/sniffy/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mintfog/sniffy/releases/download/v$version/sniffy-desktop-windows-amd64-installer.exe"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/mintfog/sniffy/releases/download/v$version/SHA256SUMS",
+            "find": "$basename"
+        }
+    }
+}

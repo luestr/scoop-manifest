@@ -1,0 +1,57 @@
+{
+    "version": "2.0.1",
+    "description": "A simple, lightweight skill manager built in Rust",
+    "homepage": "https://github.com/what1f/kitter",
+    "license": "Apache-2.0",
+    "depends": "7zip",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/what1f/kitter/releases/download/v2.0.1/Kitter-2.0.1-desktop-windows-x86_64.exe#/kitter.exe",
+                "https://github.com/what1f/kitter/releases/download/v2.0.1/Kitter-2.0.1-cli-windows-x86_64.zip#/kitter-cli.exe"
+            ],
+            "hash": [
+                "bd28708b2da588dcded39bf46403314bff41c4e787d583501a3483ed5d882d7f",
+                "df442956081dd4bb11ea32ff14fc8234e92a5bcd73b3277d9ca377637b10e5fb"
+            ]
+        }
+    },
+    "pre_install": [
+        "$cli = Join-Path $dir 'kitter-cli.exe'",
+        "$bytes = [System.IO.File]::ReadAllBytes($cli)",
+        "if ($bytes.Length -ge 2 -and $bytes[0] -eq 0x50 -and $bytes[1] -eq 0x4B) {",
+        "    $stage = Join-Path $env:TEMP ('kitter-' + $PID)",
+        "    try {",
+        "        if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "        New-Item -ItemType Directory -Path $stage | Out-Null",
+        "        & 7z x $cli \"-o$stage\" -y | Out-Null",
+        "        if ($LASTEXITCODE -gt 1) { throw \"Failed to unpack the Kitter CLI archive (7z exit code $LASTEXITCODE).\" }",
+        "        Move-Item -LiteralPath (Join-Path $stage 'kitter.exe') -Destination $cli -Force",
+        "    } finally {",
+        "        if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+        "    }",
+        "}"
+    ],
+    "bin": "kitter-cli.exe",
+    "shortcuts": [
+        [
+            "kitter.exe",
+            "Kitter"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/what1f/kitter/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/what1f/kitter/releases/download/v$version/Kitter-$version-desktop-windows-x86_64.exe#/kitter.exe",
+                    "https://github.com/what1f/kitter/releases/download/v$version/Kitter-$version-cli-windows-x86_64.zip#/kitter-cli.exe"
+                ]
+            }
+        }
+    }
+}

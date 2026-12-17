@@ -1,0 +1,73 @@
+{
+    "version": "0.1.31",
+    "description": "Live system monitor for processes, CPU, GPU, memory, disks, network and energy",
+    "homepage": "https://pulse.egoist.dev/",
+    "license": "Proprietary",
+    "notes": [
+        "The vendor's NSIS installer is run silently into the Scoop directory: 'Pulse.exe' plus its icon land in the app directory.",
+        "Pulse keeps its settings in '%APPDATA%\\Pulse'. 'updater.json' is seeded with 'automaticChecks: false' on install, so the app never looks for a new release in the background; update with 'scoop update pulse-task-manager'.",
+        "No startup entry is registered by the manifest, by the archive or on first run. 'scoop uninstall' also removes any run entry that points into the Scoop directory.",
+        "A tray icon and the optional menu bar extras are Pulse's own settings; none of them start an updater or a login item by itself."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/egoist/pulse-feedback/releases/download/v0.1.31/Pulse.Setup.0.1.31.amd64.exe",
+            "hash": "a4e4402ec52d1a6fbba47ffa3468044d983c9340e4f1c28518aa7fffcb5fe33f"
+        },
+        "arm64": {
+            "url": "https://github.com/egoist/pulse-feedback/releases/download/v0.1.31/Pulse.Setup.0.1.31.arm64.exe",
+            "hash": "e4855b59b4e8c16a5270e9dfea59680ba06aa50d6757c74ed4e162d010e304ce"
+        }
+    },
+    "installer": {
+        "script": [
+            "$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith(\"$dir\\\", [System.StringComparison]::OrdinalIgnoreCase) }",
+            "foreach ($p in $running) { try { [void]$p.CloseMainWindow() } catch {} }",
+            "$running | Stop-Process -Force -ErrorAction SilentlyContinue",
+            "$setup = Join-Path $dir $fname",
+            "$process = Start-Process -FilePath $setup -ArgumentList \"/S /D=$dir\" -Wait -PassThru",
+            "if ($process.ExitCode -ne 0) { throw \"Pulse setup failed with exit code $($process.ExitCode).\" }",
+            "if (!(Test-Path -LiteralPath (Join-Path $dir 'Pulse.exe'))) { throw 'Pulse was not installed.' }",
+            "Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "post_install": [
+        "$configDir = Join-Path $env:APPDATA 'Pulse'",
+        "$updater = Join-Path $configDir 'updater.json'",
+        "if (!(Test-Path -LiteralPath $updater)) {",
+        "    New-Item -ItemType Directory -Path $configDir -Force | Out-Null",
+        "    [System.IO.File]::WriteAllText($updater, '{\"automaticChecks\": false}', (New-Object System.Text.UTF8Encoding($false)))",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "Pulse.exe",
+            "Pulse"
+        ]
+    ],
+    "post_uninstall": [
+        "$runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "$key = Get-Item -LiteralPath $runKey -ErrorAction SilentlyContinue",
+        "if ($key) {",
+        "    foreach ($name in $key.Property) {",
+        "        $value = Get-ItemPropertyValue -LiteralPath $runKey -Name $name -ErrorAction SilentlyContinue",
+        "        if ($value -like \"*\\apps\\$app\\*\") { Remove-ItemProperty -LiteralPath $runKey -Name $name -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/egoist/pulse-feedback/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/egoist/pulse-feedback/releases/download/v$version/Pulse.Setup.$version.amd64.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/egoist/pulse-feedback/releases/download/v$version/Pulse.Setup.$version.arm64.exe"
+            }
+        }
+    }
+}

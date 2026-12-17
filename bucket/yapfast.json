@@ -1,0 +1,37 @@
+{
+    "version": "0.5.1",
+    "description": "A Discord client without the web browser, native and written in Rust",
+    "homepage": "https://yapfast.com",
+    "license": "GPL-3.0-or-later",
+    "notes": "Yapfast keeps its settings and encrypted session data in '$persist_dir'.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yapfast/yapfast/releases/download/v0.5.1/Yapfast-0.5.1-windows-x64-setup.exe",
+            "hash": "40e70bffd1e6ec5121e09da69c42964c7761ef9e2c0b987fd5d2167dd588b92a"
+        }
+    },
+    "innosetup": true,
+    "shortcuts": [
+        [
+            "yapfast.exe",
+            "Yapfast",
+            "\"--data-dir\" \"$dir\\data\""
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://api.github.com/repos/yapfast/yapfast/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yapfast/yapfast/releases/download/v$version/Yapfast-$version-windows-x64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/yapfast/yapfast/releases/download/v$version/SHA256SUMS.txt"
+        }
+    }
+}

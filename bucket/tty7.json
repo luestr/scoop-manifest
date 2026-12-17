@@ -1,0 +1,65 @@
+{
+    "version": "26.10.0",
+    "description": "A terminal workbench in pure Rust: shells, persistent sessions, SSH and coding agents",
+    "homepage": "https://tty7.io",
+    "license": "Apache-2.0",
+    "notes": [
+        "The vendor's Inno Setup installer is unpacked during install instead of being run: 'tty7-app.exe', 'tty7.exe' and the supporting files land in the Scoop directory. The persisted 'data' folder next to the executable keeps appearance, sessions and daemon state inside the Scoop directory.",
+        "The bundled 'tty7-updater.exe' is removed during install, so the app cannot update or replace itself; update with 'scoop update tty7'.",
+        "tty7 never adds a run-at-login entry: there is no autostart code path in the binary, and the Settings entry called 'Startup & restore' only controls session restore, not Windows startup.",
+        "tty7 drops its own 'tty7' shortcut into the Start Menu the first time it runs, outside Scoop's control. 'scoop uninstall' deletes it together with any other shortcut that points into the Scoop directory, so no entry is left behind.",
+        "Run 'tty7' for the CLI and 'tty7-app' for the GUI."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-windows-x86_64-setup.exe",
+            "hash": "ab76cc9c367ba8007a90c200a970643314e2ad726aa8a47632bc1a328a48eae0"
+        },
+        "arm64": {
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v26.10.0/tty7-26.10.0-windows-arm64-setup.exe",
+            "hash": "5d60d7188934ecf22ea9b839d2d607402d2c7746374de570a26f06327779b3a8"
+        }
+    },
+    "innosetup": true,
+    "post_install": "Remove-Item \"$dir\\tty7-updater.exe\" -Force -ErrorAction SilentlyContinue",
+    "bin": [
+        "tty7.exe",
+        "tty7-app.exe"
+    ],
+    "shortcuts": [
+        [
+            "tty7-app.exe",
+            "tty7"
+        ]
+    ],
+    "persist": "data",
+    "pre_uninstall": [
+        "$folders = @([Environment]::GetFolderPath('StartMenu'), [Environment]::GetFolderPath('CommonStartMenu'), [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('CommonDesktopDirectory')) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique",
+        "$shell = New-Object -ComObject WScript.Shell",
+        "foreach ($folder in $folders) {",
+        "    Get-ChildItem -Path $folder -Filter '*.lnk' -Recurse -ErrorAction SilentlyContinue | ForEach-Object {",
+        "        $target = $null",
+        "        try { $target = $shell.CreateShortcut($_.FullName).TargetPath } catch { }",
+        "        if ($target -and ($target -like \"*\\scoop\\apps\\$app\\*\" -or $target -like \"$dir\\*\" -or $target -like \"$original_dir\\*\")) { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/l0ng-ai/tty7/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/l0ng-ai/tty7/releases/download/v$version/tty7-$version-windows-x86_64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/l0ng-ai/tty7/releases/download/v$version/tty7-$version-windows-arm64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/l0ng-ai/tty7/releases/download/v$version/checksums.txt"
+        }
+    }
+}
