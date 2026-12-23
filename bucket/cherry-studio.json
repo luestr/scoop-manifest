@@ -1,5 +1,5 @@
 {
-    "version": "2.2.8",
+    "version": "2.2.11",
     "description": "Desktop AI workspace for chatting with multiple model providers, running agents and managing a local knowledge base",
     "homepage": "https://cherry-ai.com",
     "license": "AGPL-3.0-only",
@@ -13,12 +13,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-win-x64-setup.exe",
-            "hash": "cfcf4aa42be737c008c929c80da0ee272e42af1279d2b98dba71e3381b136303"
+            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-x64-setup.exe",
+            "hash": "b749422a1b7897372a15dd14702f97de73652bc87f67e52835d01358210ac88a"
         },
         "arm64": {
-            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-win-arm64-setup.exe",
-            "hash": "59f932f6081086f0b688f53d4ef7f71b0c4d8d6a480b5d0eb0df95bc5e9e54e2"
+            "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-arm64-setup.exe",
+            "hash": "ae37ef66ca2848a1cbc8cebacb39d7e21a2e958f9a6853e68083a18290c2acf8"
         }
     },
     "pre_install": [
