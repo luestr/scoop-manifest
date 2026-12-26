@@ -1,5 +1,5 @@
 {
-    "version": "0.1.0-beta.1",
+    "version": "0.1.0-beta.2",
     "description": "A fast native mail client with instant startup and a small memory footprint",
     "homepage": "https://flectar.com/mail/",
     "license": "AGPL-3.0-only",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-x64-setup.exe",
-            "hash": "c6abee4e8fc219257b9abb76a98268d8381dd97e73f1eb49ea607c422637f324"
+            "url": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-windows-x64-setup.exe",
+            "hash": "3ddcc27cfe7f354bd7f334c00e0ab5313a0c5eac2afaf57333d34ad8ac5ad9da"
         }
     },
     "innosetup": true,

@@ -1,5 +1,5 @@
 {
-    "version": "0.31.2",
+    "version": "0.32.0",
     "description": "System-wide ad-blocker and privacy guard for Windows, macOS and Linux",
     "homepage": "https://irbis.sh/zen/",
     "license": "MIT",
@@ -13,12 +13,12 @@
     "depends": "7zip",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.2/Zen-amd64-installer.exe",
-            "hash": "6d1b1ad8b50a16f192b91fd257caad3ece1c4c660f7cbbe2c2c1b9c0782d27c3"
+            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.32.0/Zen-amd64-installer.exe",
+            "hash": "1d4bf57b205cfeea43404201daa8748f8c313dbb7e40f4a016d1d0d262612a96"
         },
         "arm64": {
-            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.31.2/Zen-arm64-installer.exe",
-            "hash": "2659b05be5f00c96834cf93e5eac9e9210222cb915bc2792d19efabadc454fa8"
+            "url": "https://github.com/irbis-sh/zen-desktop/releases/download/v0.32.0/Zen-arm64-installer.exe",
+            "hash": "a76f9b129e3d410fca256670097a013543451509bad4125113a147a8fe5df667"
         }
     },
     "pre_install": [
