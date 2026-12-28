@@ -44,10 +44,11 @@ scoop install luestr/<app>
 
 This repository holds manifests and the `bin/` wrappers. The updater lives in a
 separate project, [scoop-manifest-tool](https://github.com/luestr/scoop-manifest-tool):
-a stdlib-only Python 3.8+ tool that walks `bucket/*.json`, resolves each
-manifest's newest upstream version through its `checkver` block, rewrites
-`version`, `url`, `hash` and any other version-dependent field (`extract_dir`,
-`notes`, …) from the `autoupdate` block, then commits and pushes the result.
+a stdlib-only Python 3.11+ tool that updates the canonical manifests in its
+`seed/manifests/` directory, resolves each newest upstream version through its
+`checkver` block, rewrites `version`, `url`, `hash` and version-dependent fields
+such as `extract_dir`, `notes` and `psmodule` from the `autoupdate` block, then
+mirrors the seed into this checkout and commits and pushes the result.
 The GitHub-specific lookup rules (latest tag, explicit tag, asset URLs and
 SHA-256 sources) are documented in that project's `docs/github-release.md`.
 
