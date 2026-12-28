@@ -1,18 +1,24 @@
 {
-    "version": "2.0.1",
-    "description": "A simple, lightweight skill manager built in Rust",
+    "version": "2.1.2",
+    "description": "Native desktop app and CLI for managing Agent Skills across projects",
     "homepage": "https://github.com/what1f/kitter",
     "license": "Apache-2.0",
+    "notes": [
+        "The vendor's NSIS installer is run silently into the Scoop directory; its own Start Menu shortcut, 'Uninstall.exe' and HKCU uninstall entry are removed afterwards, so Scoop owns the files and the 'Kitter' shortcut.",
+        "Kitter keeps its skills, settings and registry in '%LOCALAPPDATA%\\Kitter' (override with the KITTER_HOME environment variable) and logs in '%APPDATA%\\Kitter\\logs', outside the Scoop directory, so they survive updates and 'scoop uninstall'.",
+        "The CLI from the release's 'Kitter-*-cli-windows-x86_64.zip' is installed as 'kitter-cli.exe' and added to PATH as 'kitter-cli'.",
+        "Kitter's MyGo self-updater is compiled into the desktop app with no setting to turn off its launch-time check; if a newer release is offered, the Settings update button replaces the Scoop-managed files in place, and 'kitter-cli self-update' replaces the CLI in place. Update with 'scoop update kitter' instead."
+    ],
     "depends": "7zip",
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/what1f/kitter/releases/download/v2.0.1/Kitter-2.0.1-desktop-windows-x86_64.exe#/kitter.exe",
-                "https://github.com/what1f/kitter/releases/download/v2.0.1/Kitter-2.0.1-cli-windows-x86_64.zip#/kitter-cli.exe"
+                "https://github.com/what1f/kitter/releases/download/v2.1.2/kitter-setup-2.1.2-amd64.exe",
+                "https://github.com/what1f/kitter/releases/download/v2.1.2/Kitter-2.1.2-cli-windows-x86_64.zip#/kitter-cli.exe"
             ],
             "hash": [
-                "bd28708b2da588dcded39bf46403314bff41c4e787d583501a3483ed5d882d7f",
-                "df442956081dd4bb11ea32ff14fc8234e92a5bcd73b3277d9ca377637b10e5fb"
+                "bcde885bbd2227e11732533426b4c0a82df7637a8187150ecee2b4c7f90ce01f",
+                "6e5213caf14cc25d3028374efb9d7fd4bea5afa1d65270c9c5f76a101a92f42d"
             ]
         }
     },
@@ -32,12 +38,41 @@
         "    }",
         "}"
     ],
+    "installer": {
+        "script": [
+            "$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith(\"$dir\\\", [System.StringComparison]::OrdinalIgnoreCase) }",
+            "foreach ($p in $running) { try { [void]$p.CloseMainWindow() } catch {} }",
+            "$running | Stop-Process -Force -ErrorAction SilentlyContinue",
+            "$setup = Get-ChildItem -LiteralPath $dir -Filter 'kitter-setup-*.exe' | Select-Object -First 1",
+            "if (!$setup) { throw 'Kitter setup was not downloaded.' }",
+            "$stage = Join-Path $env:TEMP ('kitter-install-' + $PID)",
+            "if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }",
+            "New-Item -ItemType Directory -Path $stage | Out-Null",
+            "try {",
+            "    Move-Item -LiteralPath $setup.FullName -Destination $stage -Force",
+            "    Move-Item -LiteralPath (Join-Path $dir 'kitter-cli.exe') -Destination $stage -Force",
+            "    $process = Start-Process -FilePath (Join-Path $stage $setup.Name) -ArgumentList \"/S /D=$dir\" -Wait -PassThru",
+            "    if ($process.ExitCode -ne 0) { throw \"Kitter setup failed with exit code $($process.ExitCode).\" }",
+            "    Move-Item -LiteralPath (Join-Path $stage 'kitter-cli.exe') -Destination (Join-Path $dir 'kitter-cli.exe') -Force",
+            "} finally {",
+            "    if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue }",
+            "}",
+            "if (!(Test-Path -LiteralPath (Join-Path $dir 'Kitter.exe'))) { throw 'Kitter was not installed.' }"
+        ]
+    },
     "bin": "kitter-cli.exe",
     "shortcuts": [
         [
-            "kitter.exe",
+            "Kitter.exe",
             "Kitter"
         ]
+    ],
+    "post_install": [
+        "Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Programs')) 'Kitter.lnk') -Force -ErrorAction SilentlyContinue",
+        "Remove-Item -LiteralPath (Join-Path $dir 'Uninstall.exe') -Force -ErrorAction SilentlyContinue",
+        "$uninstallKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\dev.shens.kitter'",
+        "$entry = Get-ItemProperty -LiteralPath $uninstallKey -ErrorAction SilentlyContinue",
+        "if ($entry -and $entry.InstallLocation -and $entry.InstallLocation.StartsWith($original_dir, [System.StringComparison]::OrdinalIgnoreCase)) { Remove-Item -LiteralPath $uninstallKey -Recurse -Force -ErrorAction SilentlyContinue }"
     ],
     "checkver": {
         "url": "https://api.github.com/repos/what1f/kitter/releases/latest",
@@ -48,7 +83,7 @@
         "architecture": {
             "64bit": {
                 "url": [
-                    "https://github.com/what1f/kitter/releases/download/v$version/Kitter-$version-desktop-windows-x86_64.exe#/kitter.exe",
+                    "https://github.com/what1f/kitter/releases/download/v$version/kitter-setup-$version-amd64.exe",
                     "https://github.com/what1f/kitter/releases/download/v$version/Kitter-$version-cli-windows-x86_64.zip#/kitter-cli.exe"
                 ]
             }

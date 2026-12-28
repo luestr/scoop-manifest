@@ -27,7 +27,7 @@ scoop install luestr/<app>
 | `grok2-cli` | Grok Build terminal coding agent that runs as the 'grok' command and supports the Agent Client Protocol (ACP) |
 | `hop` | Native proxy client for mihomo (Clash.Meta) with TUN, rules and subscriptions |
 | `jcode-desktop` | Native spatial desktop client for Jcode, a coding agent driven by Claude or ChatGPT subscriptions |
-| `kitter` | A simple, lightweight skill manager built in Rust |
+| `kitter` | Native desktop app and CLI for managing Agent Skills across projects |
 | `motty` | SSH client with terminal, SFTP, port forwarding and an AI assistant |
 | `mygo-music` | Native music player for local files and streaming services, extended with plugins |
 | `pulse-task-manager` | Live system monitor for processes, CPU, GPU, memory, disks, network and energy |
