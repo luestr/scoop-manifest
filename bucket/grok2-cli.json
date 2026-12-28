@@ -1,5 +1,5 @@
 {
-    "version": "2.0.25",
+    "version": "2.0.30",
     "description": "Grok Build terminal coding agent that runs as the 'grok' command and supports the Agent Client Protocol (ACP)",
     "homepage": "https://x.ai/cli",
     "license": {
@@ -14,12 +14,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://x.ai/cli/unified/agent-host-2.0.25-windows-x86_64.exe#/grok.exe",
-            "hash": "a9dbc7d1083fac53dae9d4d9f3601b1622290fb2b86ef4468add647ac8bdf1d3"
+            "url": "https://x.ai/cli/unified/agent-host-2.0.30-windows-x86_64.exe#/grok.exe",
+            "hash": "7fa7e9116eca2b256e82bb7f980af69d4621f0f5fd1cfb12aa53db9e1b4195ec"
         },
         "arm64": {
-            "url": "https://x.ai/cli/unified/agent-host-2.0.25-windows-aarch64.exe#/grok.exe",
-            "hash": "8c9a5e5257ec693a3ac6b89f066cc4a70ccc1ef5a5d8d82cd0e5705d78c34687"
+            "url": "https://x.ai/cli/unified/agent-host-2.0.30-windows-aarch64.exe#/grok.exe",
+            "hash": "b699d29daa6e0c43d2ce4de93bebce9865b0e0514ef8d4482cd9018934e22cf6"
         }
     },
     "bin": "grok.exe",
