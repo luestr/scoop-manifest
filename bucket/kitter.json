@@ -1,5 +1,5 @@
 {
-    "version": "2.1.2",
+    "version": "2.2.1",
     "description": "Native desktop app and CLI for managing Agent Skills across projects",
     "homepage": "https://github.com/what1f/kitter",
     "license": "Apache-2.0",
@@ -13,12 +13,12 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/what1f/kitter/releases/download/v2.1.2/kitter-setup-2.1.2-amd64.exe",
-                "https://github.com/what1f/kitter/releases/download/v2.1.2/Kitter-2.1.2-cli-windows-x86_64.zip#/kitter-cli.exe"
+                "https://github.com/what1f/kitter/releases/download/v2.2.1/kitter-setup-2.2.1-amd64.exe",
+                "https://github.com/what1f/kitter/releases/download/v2.2.1/Kitter-2.2.1-cli-windows-x86_64.zip#/kitter-cli.exe"
             ],
             "hash": [
-                "bcde885bbd2227e11732533426b4c0a82df7637a8187150ecee2b4c7f90ce01f",
-                "6e5213caf14cc25d3028374efb9d7fd4bea5afa1d65270c9c5f76a101a92f42d"
+                "09083b6ba6983849d2d4e250f32d3734c8fc9ba1e3b4cfcc4ffb70144477fd29",
+                "5b0587d641da74f6d1ed3ec0b090db970152cce6ef84fba50fcdaf3e70d73ef6"
             ]
         }
     },
